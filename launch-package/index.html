@@ -1,14 +1,80 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch Package | AP Web</title><meta name="description" content="A custom one-page website with SEO, AI search setup, launch help and full handover for $400."><link rel="icon" href="/logo-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;600&display=swap"><style>
-*{box-sizing:border-box;min-width:0}body{margin:0;background:#fafaf8;color:#22383b;font:17px/1.6 "Work Sans",system-ui,sans-serif}h1,h2,h3,p,ul{margin:0}.w{max-width:1120px;margin:auto;padding-inline:22px}a{color:inherit}
-nav{display:flex;align-items:center;gap:11px;padding-block:16px;font:21px Anton,sans-serif}nav a{display:flex;gap:11px;align-items:center;text-decoration:none}nav img{width:36px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap"><style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fafaf8;color:#22383b;font:17px/1.6 "Work Sans",system-ui,sans-serif}h1,h2,h3,p,ul{margin:0}.w{max-width:1120px;margin:auto;padding-inline:24px}a{color:inherit}
+:root{
+    --paper:#FAFAF8;
+    --ink:#22383B;
+    --slate:#406063;
+    --slate-soft:#5A757A;
+    --teal:#6FB9AD;
+    --teal-deep:#2F8A7A;
+    --tint:#E9F1EF;
+    --rule:#D3DEDC;
+    --display:'Anton', sans-serif;
+    --body:'Work Sans', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  .strip{
+    background:var(--slate);
+    color:#E9F1EF;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:8px 0;
+  }
+  .strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .strip span{white-space:nowrap}
+  .strip .dot{color:var(--teal)}
+
+  /* ---------- nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,248,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:var(--display);font-size:21px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:11px;color:var(--ink)}
+  .logo img{width:36px;height:auto;border-radius:4px}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600}
+  .nav-links a{text-decoration:none;color:var(--slate-soft)}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;
+    text-transform:uppercase;text-decoration:none;
+    border:1.5px solid var(--slate);padding:9px 16px;color:var(--slate);
+    transition:background .15s,color .15s;
+  }
+  .nav-cta:hover{background:var(--slate);color:var(--paper)}
+
+  
+header.site{transition:box-shadow .25s ease}header.site.scrolled{box-shadow:0 6px 20px rgba(34,56,59,.1)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}@media(max-width:600px){.nav-links{display:none!important}}@media(prefers-reduced-motion:reduce){.nav-cta,header.site{transition:none}}
 .h{display:grid;grid-template-columns:7fr 4fr;gap:40px 70px;padding-block:58px 66px;align-items:end}h1{font:400 clamp(42px,6.4vw,76px)/1.04 Anton,sans-serif}.h p{font-size:19px;margin-top:20px;max-width:48ch}.pr{border-top:3px solid #22383b;padding-top:16px}.pr b{font:400 74px/1 Anton,sans-serif;display:block}.pr p{font-size:17px;margin-top:10px}
 .g{background:#fff;border-block:1px solid #d3dedc;padding-block:64px}.g .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:48px 70px}h2{font:400 32px/1.15 Anton,sans-serif}.g li{border-top:1px solid #d3dedc;padding:11px 0}.g ul{padding:0;list-style:none;margin-top:14px}
 .s{padding-block:68px}.s ol{margin:24px 0 0;padding:0;list-style:none}.s li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 40px;padding:20px 0;border-top:1px solid #d3dedc}h3{font-size:21px}
 .n{background:#22383b;color:#fff;padding-block:58px}.n p{max-width:62ch;margin-top:14px}.b{display:inline-block;margin-top:24px;background:#fff;color:#22383b;font-weight:600;padding:15px 24px;text-decoration:none}
 @media(max-width:760px){.h,.s li{grid-template-columns:1fr}.h{padding-block:34px 46px}}</style></head><body>
-<nav class="w"><a href="/"><img src="/logo-icon.png" alt="">apweb.tech</a></nav>
+<div class="strip">
+  <div class="wrap">
+    <span>AP Web <span class="dot">&bull;</span> Built for results</span>
+    <span>Custom builds <span class="dot">&bull;</span> Hosting <span class="dot">&bull;</span> Maintenance</span>
+    <span><a href="mailto:contact@apweb.tech" style="text-decoration:none">contact@apweb.tech</a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/"><img src="/logo-icon.png" alt="AP Web logo"> apweb.tech</a>
+    <nav class="nav-links">
+      <a href="/#services">Services</a>
+      <a href="/#work">Work</a>
+      <a href="/#process">Process</a>
+    </nav>
+    <a class="nav-cta" href="/#contact">Get a free sample</a>
+  </div>
+</header>
 <main><section class="w h"><div><h1>We build it, launch it and hand you the keys</h1><p>One price covers the site, the search setup and someone guiding you the whole way. You do not need to know anything about websites.</p></div><div class="pr"><b>$400</b><p>Paid once. Half to start, half when you are happy with it. Your domain is separate and is paid straight to the provider.</p></div></section>
 <section class="g"><div class="w"><div><h2>Your website</h2><ul><li>Custom one-page design, built for phones first</li><li>Your photos, services, hours and prices</li><li>Tap-to-call, text or booking buttons</li><li>Two rounds of changes</li></ul></div><div><h2>Google search setup (SEO)</h2><ul><li>A title and description written for your service and city</li><li>Business details in the code Google reads</li><li>Sitemap sent to Google Search Console</li><li>Fast loading and proper image descriptions</li><li>A check that your Google Business Profile matches your site</li></ul></div><div><h2>AI search setup (GEO)</h2><ul><li>Clear facts about what you do, where and when, so tools like ChatGPT and Google AI can read them</li><li>A questions and answers section in plain language</li><li>Matching name, address and phone details</li><li>Settings that let AI search tools read the site</li></ul></div><div><h2>Handover</h2><ul><li>The domain is in your name and you get every login</li><li>A copy of all your website files</li><li>A 30-minute walkthrough call</li><li>A short guide to making simple changes</li><li>14 days of fixes after launch</li></ul></div></div></section>
 <section class="w s"><h2>How it works</h2><ol><li><h3>You say yes</h3><p>Send your photos and details by text or email. We send a short checklist so nothing gets missed.</p></li><li><h3>We finish the site</h3><p>You see it on a private link and tell us what to change.</p></li><li><h3>We launch it together</h3><p>We connect your domain, test every button and send the site to Google.</p></li><li><h3>We hand you the keys</h3><p>We walk you through everything on a call. After that, it is yours.</p></li></ol></section>
-<section class="n"><div class="w"><h2>What we will not promise</h2><p>Nobody can guarantee a spot on Google or a mention in ChatGPT. We make sure your site is easy for them to find, read and trust.</p><a class="b" href="mailto:preet@apweb.tech?subject=Launch%20Package">Email Preet</a><p>preet@apweb.tech</p></div></section></main></body></html>
+<section class="n"><div class="w"><h2>What we will not promise</h2><p>Nobody can guarantee a spot on Google or a mention in ChatGPT. We make sure your site is easy for them to find, read and trust.</p><a class="b" href="mailto:preet@apweb.tech?subject=Launch%20Package">Email Preet</a><p>preet@apweb.tech</p></div></section></main><script>const h=document.querySelector('header.site');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>8),{passive:true})</script></body></html>
