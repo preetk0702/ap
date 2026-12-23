@@ -607,6 +607,39 @@
   const okMsg = document.getElementById('formOk');
   const errMsg = document.getElementById('formErr');
   const submitBtn = document.getElementById('submitBtn');
+  let submitLabel = submitBtn.textContent;
+
+  // Plan pages link here as /?plan=...#contact. Show the chosen plan and send it with the form.
+  const plans = {
+    'one-page': ['One-page website', '$400'],
+    'multi-page': ['Multi-page website', 'Price request'],
+    'hosted-one-page': ['Hosted one-page website', 'Price request'],
+    'hosted-multi-page': ['Hosted multi-page website', 'Price request'],
+    'hosting': ['Hosting Plan', 'Price request'],
+    'not-sure': ['Help me pick a plan', '']
+  };
+  const planKey = new URLSearchParams(location.search).get('plan');
+  if (planKey && Object.hasOwn(plans, planKey)) {
+    const [planName, planTag] = plans[planKey];
+    const title = form.querySelector('.form-title');
+    title.textContent = planName + ' ';
+    if (planTag) {
+      const tag = document.createElement('span');
+      tag.textContent = planTag;
+      title.append(tag);
+    }
+    submitLabel = planKey === 'one-page' ? 'Get my one-page site' : planKey === 'not-sure' ? 'Send my question' : 'Ask for a price';
+    submitBtn.textContent = submitLabel;
+    const intro = document.querySelector('#contact h2 ~ p') || document.querySelector('#contact p:not(form p)');
+    if (intro) intro.textContent = 'Tell us about your business and we will reply with the next steps.';
+    form.querySelector('.form-fine').textContent = 'Nothing to pay now. We reply by email.';
+    const planField = document.createElement('input');
+    planField.type = 'hidden';
+    planField.name = 'plan';
+    planField.value = planName;
+    planField.defaultValue = planName;
+    form.prepend(planField);
+  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -633,12 +666,12 @@
       submitBtn.textContent = 'Request sent';
       setTimeout(() => {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Request my free sample';
+        submitBtn.textContent = submitLabel;
       }, 4000);
     } catch (err) {
       errMsg.style.display = 'block';
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Request my free sample';
+      submitBtn.textContent = submitLabel;
     }
   });
 
